@@ -437,9 +437,11 @@ document.getElementById("vPhase").innerText = "Фаза " + (Math.floor(NAI_Core
                 }
 
 
+                                gainL.gain.cancelScheduledValues(audioCtx.currentTime); gainR.gain.cancelScheduledValues(audioCtx.currentTime);
                 gainL.gain.setValueAtTime(0.0, audioCtx.currentTime); gainR.gain.setValueAtTime(0.0, audioCtx.currentTime);
-                gainL.gain.linearRampToValueAtTime(0.12, audioCtx.currentTime + 2);
-gainR.gain.linearRampToValueAtTime(0.12, audioCtx.currentTime + 2);
+                gainL.gain.linearRampToValueAtTime(0.15, audioCtx.currentTime + 2);
+                gainR.gain.linearRampToValueAtTime(0.15, audioCtx.currentTime + 2);
+
             }
         }, 1000);
         } else {
