@@ -364,10 +364,12 @@ function toggleGenerator() {
             
             if (sessionRemaining <= 0) {
                 clearInterval(liftIntervalId);
-                if(gainL && gainR) {
-                    gainL.gain.setValueAtTime(0.12, audioCtx.currentTime); gainR.gain.setValueAtTime(0.12, audioCtx.currentTime);
+                                if(gainL && gainR) {
+                    gainL.gain.cancelScheduledValues(audioCtx.currentTime); gainR.gain.cancelScheduledValues(audioCtx.currentTime);
+                    gainL.gain.setValueAtTime(gainL.gain.value, audioCtx.currentTime); gainR.gain.setValueAtTime(gainR.gain.value, audioCtx.currentTime);
                     gainL.gain.linearRampToValueAtTime(0.0, audioCtx.currentTime + 4.9); gainR.gain.linearRampToValueAtTime(0.0, audioCtx.currentTime + 4.9);
                 }
+
                 setTimeout(() => {
                     if(oscL) { try{oscL.stop();oscL.disconnect();}catch(e){} } if(oscR) { try{oscR.stop();oscR.disconnect();}catch(e){}
 masterGain = null; }
