@@ -409,10 +409,12 @@ document.getElementById("vPhase").innerText = "Phase " + (Math.floor(NAI_Core.to
             let timeToSwap = SWAP_INTERVAL - (NAI_Core.totalTimeElapsed % SWAP_INTERVAL);
             document.getElementById("swapTimer").innerText = timeToSwap + " sec";
 
-            if (timeToSwap === 2) {
-                gainL.gain.setValueAtTime(0.08, audioCtx.currentTime); gainR.gain.setValueAtTime(0.08, audioCtx.currentTime);
-                gainL.gain.linearRampToValueAtTime(0.0, audioCtx.currentTime + 1.9); gainR.gain.linearRampToValueAtTime(0.0, audioCtx.currentTime + 1.9);
+                        if (timeToSwap === 3) {
+                gainL.gain.cancelScheduledValues(audioCtx.currentTime); gainR.gain.cancelScheduledValues(audioCtx.currentTime);
+                gainL.gain.setValueAtTime(gainL.gain.value, audioCtx.currentTime); gainR.gain.setValueAtTime(gainR.gain.value, audioCtx.currentTime);
+                gainL.gain.linearRampToValueAtTime(0.0, audioCtx.currentTime + 2.9); gainR.gain.linearRampToValueAtTime(0.0, audioCtx.currentTime + 2.9);
             }
+
 
             // INVERSION POINT AND SEAMLESS TRACK COUPLING
             if(NAI_Core.totalTimeElapsed % SWAP_INTERVAL === 0 && pannerL && pannerR) {
