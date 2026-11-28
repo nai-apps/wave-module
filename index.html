@@ -416,10 +416,10 @@ document.getElementById("vPhase").innerText = "Фаза " + (Math.floor(NAI_Core
             let timeToSwap = SWAP_INTERVAL - (NAI_Core.totalTimeElapsed % SWAP_INTERVAL);
             document.getElementById("swapTimer").innerText = timeToSwap + " сек";
 
-                        if (timeToSwap === 2) {
+                                    if (timeToSwap === 3) {
                 gainL.gain.cancelScheduledValues(audioCtx.currentTime); gainR.gain.cancelScheduledValues(audioCtx.currentTime);
                 gainL.gain.setValueAtTime(gainL.gain.value, audioCtx.currentTime); gainR.gain.setValueAtTime(gainR.gain.value, audioCtx.currentTime);
-                gainL.gain.linearRampToValueAtTime(0.0, audioCtx.currentTime + 1.85); gainR.gain.linearRampToValueAtTime(0.0, audioCtx.currentTime + 1.85);
+                gainL.gain.linearRampToValueAtTime(0.0, audioCtx.currentTime + 2.9); gainR.gain.linearRampToValueAtTime(0.0, audioCtx.currentTime + 2.9);
             }
 
 
