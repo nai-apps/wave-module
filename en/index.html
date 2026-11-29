@@ -435,6 +435,7 @@ document.getElementById("vPhase").innerText = "Phase " + (Math.floor(NAI_Core.to
                 }
 
                                 gainL.gain.cancelScheduledValues(audioCtx.currentTime); gainR.gain.cancelScheduledValues(audioCtx.currentTime);
+                                gainL.gain.cancelScheduledValues(audioCtx.currentTime); gainR.gain.cancelScheduledValues(audioCtx.currentTime);
                 gainL.gain.setValueAtTime(0.0, audioCtx.currentTime); gainR.gain.setValueAtTime(0.0, audioCtx.currentTime);
                 gainL.gain.linearRampToValueAtTime(0.15, audioCtx.currentTime + 2);
                 gainR.gain.linearRampToValueAtTime(0.15, audioCtx.currentTime + 2);
