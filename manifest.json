@@ -1,18 +1,18 @@
 {
   "name": "НАИ: Волновой модуль стабилизации v4.0",
-  "short_name": "НАИ Модуль",
+  "short_name": "НАИ Волна",
   "description": "Полевой акустический комплекс саморегуляции состояния",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#0E0E0E",
-  "theme_color": "#0E0E0E",
+  "theme_color": "#2A2A2A",
   "orientation": "portrait",
   "icons": [
     {
       "src": "./icon-ru.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ]
 }
